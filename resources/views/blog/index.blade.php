@@ -7,7 +7,7 @@
     <div class="grid cols-3" data-stagger>
       @foreach($posts as $post)
         <a href="{{ $post->url }}" class="post-card">
-          <div class="pm"><img src="{{ $post->image_url }}" alt="{{ $post->title }}" loading="lazy"></div>
+          <div class="pm"><img src="{{ $post->image_url }}" alt="{{ $post->image_alt ?: $post->title }}" loading="lazy"></div>
           <div class="pb"><small>{{ optional($post->published_at)->format('M d, Y') }} · {{ $post->author ?: 'Beauty Team' }}</small><h2 style="font-size:1.25rem;margin:0">{{ $post->title }}</h2><p>{{ str_limit_words($post->excerpt ?: $post->content, 22) }}</p><span class="link-arrow">Read more <svg class="icon" width="16"><use href="#i-arrow"/></svg></span></div>
         </a>
       @endforeach

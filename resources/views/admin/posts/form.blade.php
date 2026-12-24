@@ -18,7 +18,7 @@
     </div>
     <div class="editor-side">
       <div class="card"><div class="card-h"><h3>Publish</h3><div class="score-ring sm" data-score-ring><span data-score-text>{{ $post->seo_score }}</span></div></div><div class="card-b">
-        <div class="field"><label>Author</label><input name="author" value="{{ old('author', $post->author) }}"></div>
+        <div class="field"><label>Author</label><label>Image ALT text<input name="image_alt" value="{{ old('image_alt', $post->image_alt) }}" placeholder="Descriptive ALT text"></label><input name="author" value="{{ old('author', $post->author) }}"></div>
         <div class="field"><label>Publish date</label><input type="datetime-local" name="published_at" value="{{ old('published_at', optional($post->published_at)->format('Y-m-d\TH:i')) }}"></div>
         <label class="switch" style="margin-bottom:16px"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $post->is_active))><i></i> Published</label>
         <button class="btn btn-rose btn-block">{{ $post->exists ? 'Update' : 'Publish post' }}</button>

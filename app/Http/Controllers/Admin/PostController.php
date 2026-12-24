@@ -31,7 +31,7 @@ class PostController extends AdminController
     private function save(Request $request, Post $post): Post
     {
         $request->validate(['title' => 'required|max:255', 'image_file' => 'nullable|image|max:5120', 'published_at' => 'nullable|date'] + $this->seoRules());
-        $data = $request->only(['title', 'excerpt', 'content', 'author', 'published_at']) + $this->seoData($request, $post, 'blog');
+        $data = $request->only(['title', 'excerpt', 'content', 'author', 'published_at', 'image_alt']) + $this->seoData($request, $post, 'blog');
         $data['slug'] = $this->uniqueSlug(Post::class, $request->slug, $request->title, $post->id);
         $data['is_active'] = $request->boolean('is_active');
         if ($request->hasFile('image_file')) {
