@@ -6,13 +6,23 @@
   </div>
 @endif
 @if(! empty($withCoupon))
+  {{-- Coupon is optional. Its fields point at forms rendered outside the page (see @push below), so they
+       never become part of the checkout form and can't block "Place order". --}}
   @if($coupon)
     <div class="applied"><span>🎟 <b>{{ $coupon->code }}</b> applied</span>
-      <form method="post" action="{{ route('cart.coupon.remove') }}">@csrf<button style="text-decoration:underline">Remove</button></form></div>
+      <button type="submit" form="couponRemoveForm" style="text-decoration:underline">Remove</button></div>
   @else
-    <form class="coupon-form" method="post" action="{{ route('cart.coupon') }}">@csrf
-      <input class="input" name="code" placeholder="Coupon code" aria-label="Coupon code" required><button class="btn btn-outline btn-sm">Apply</button></form>
+    <div class="coupon-form">
+      <input class="input" name="code" form="couponApplyForm" placeholder="Coupon code (optional)" aria-label="Coupon code (optional)" required>
+      <button type="submit" form="couponApplyForm" class="btn btn-outline btn-sm">Apply</button>
+    </div>
   @endif
+  @once
+    @push('scripts')
+      <form id="couponApplyForm" method="post" action="{{ route('cart.coupon') }}" hidden>@csrf</form>
+      <form id="couponRemoveForm" method="post" action="{{ route('cart.coupon.remove') }}" hidden>@csrf</form>
+    @endpush
+  @endonce
 @endif
 <div class="totals">
   <div><span>Subtotal</span><span>{{ money($cart->subtotal()) }}</span></div>
