@@ -12,6 +12,15 @@ class SeoRedirects
 {
     public function handle(Request $request, Closure $next)
     {
+        if ($request->isMethod('GET')) {
+            $host = $request->getHost();
+            $pathInfo = $request->getPathInfo();
+            if (str_starts_with($host, 'www.') || str_starts_with($pathInfo, '/public/') || $pathInfo === '/public') {
+                $cleanPath = preg_replace('#^/public(?=/|$)#', '', $pathInfo) ?: '/';
+                $qs = $request->getQueryString();
+                return redirect()->to('https://thebeauty.lk'.$cleanPath.($qs ? '?'.$qs : ''), 301);
+            }
+        }
         if ($request->isMethod('GET') && ! $request->is('admin*')) {
             try {
                 $map = Cache::rememberForever('seo_redirects', fn () => Redirect::pluck('id', 'from_path')->all());

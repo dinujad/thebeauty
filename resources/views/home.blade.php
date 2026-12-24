@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<h1 class="sr-only">{{ setting('site_name') }} – {{ setting('site_tagline', 'Authentic beauty & cosmetics online in Sri Lanka') }}</h1>
+<h1 class="sr-only">Buy Original Beauty & Skincare Products in Sri Lanka</h1>
 
 {{-- Hero --}}
 @php
