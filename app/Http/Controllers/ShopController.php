@@ -112,6 +112,7 @@ class ShopController extends Controller
     public function brand(Request $request, string $slug)
     {
         $brand = Brand::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        if (! Product::listable()->where('brand_id', $brand->id)->exists()) seo()->noindex();
         seo()->fromModel($brand)->canonical($brand->canonical_url ?: $brand->url)->image($brand->logo_url)
             ->crumb('Home', url('/'))->crumb('Brands', route('brands'))->crumb($brand->name, $brand->url);
 

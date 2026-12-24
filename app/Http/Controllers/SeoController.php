@@ -14,8 +14,8 @@ class SeoController extends Controller
     {
         $xml = view('seo.sitemap', [
             'products' => Product::listable()->where('robots_index', true)->with('images')->get(['id', 'slug', 'name', 'featured_image', 'featured_image_alt', 'updated_at']),
-            'categories' => Category::where('is_active', true)->where('robots_index', true)->get(['slug', 'updated_at']),
-            'brands' => Brand::where('is_active', true)->where('robots_index', true)->get(['slug', 'updated_at']),
+            'categories' => Category::where('is_active', true)->where('robots_index', true)->whereHas('products', fn ($q) => $q->listable())->get(['slug', 'updated_at']),
+            'brands' => Brand::where('is_active', true)->where('robots_index', true)->whereHas('products', fn ($q) => $q->listable())->get(['slug', 'updated_at']),
             'pages' => Page::where('is_active', true)->where('robots_index', true)->get(['slug', 'updated_at']),
             'posts' => Post::published()->where('robots_index', true)->get(['slug', 'updated_at', 'image', 'title']),
         ])->render();
