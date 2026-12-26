@@ -27,7 +27,7 @@
       <span class="now">{{ $p->type === 'variable' && $p->max_price > $p->price ? 'From ' : '' }}{{ money($p->price) }}</span>
       @if($p->compare_price)<del>{{ money($p->compare_price) }}</del>@endif
     </div>
-    @include('partials.koko-instalment', ['amount' => $p->price])
+    @include('partials.instalments', ['amount' => $p->price])
     <div class="card-cta">
       @if($p->type === 'variable' || ! $p->inStock())
         <a href="{{ $p->url }}" class="cart-btn {{ $p->inStock() ? '' : 'is-out' }}"><svg class="icon" width="17"><use href="#i-bag"/></svg><span>{{ $p->inStock() ? 'Choose options' : 'Sold out' }}</span></a>

@@ -56,12 +56,12 @@ class KokoPaymentController extends Controller
      */
     public function complete(string $reference): RedirectResponse
     {
-        $order = Order::where('payment_reference', $reference)->firstOrFail();
+        $order = Order::forPaymentReference($reference, 'koko')->firstOrFail();
 
         if ($order->payment_status !== 'paid') {
             $result = $this->koko->orderView($reference);
             if ($result && $result['status'] === 'SUCCESS') {
-                $this->markPaid($order, $result['trnId']);
+                $order->markAsPaid($result['trnId']);
             }
         }
 
@@ -77,7 +77,7 @@ class KokoPaymentController extends Controller
      */
     public function notify(Request $request, string $reference): Response
     {
-        $order = Order::where('payment_reference', $reference)->first();
+        $order = Order::forPaymentReference($reference, 'koko')->first();
         if (! $order) {
             return response('Unknown order', 404);
         }
@@ -97,25 +97,9 @@ class KokoPaymentController extends Controller
         }
 
         if ($status === 'SUCCESS') {
-            $this->markPaid($order, $trnId);
+            $order->markAsPaid($trnId);
         }
 
         return response('OK');
-    }
-
-    /**
-     * Record a successful Koko payment on the order.
-     */
-    private function markPaid(Order $order, ?string $transactionId): void
-    {
-        if ($order->payment_status === 'paid') {
-            return;
-        }
-
-        $order->update([
-            'payment_status' => 'paid',
-            'status' => $order->status === 'pending' ? 'processing' : $order->status,
-            'transaction_id' => $transactionId ?: $order->transaction_id,
-        ]);
     }
 }

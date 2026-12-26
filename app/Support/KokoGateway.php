@@ -35,14 +35,6 @@ class KokoGateway
     }
 
     /**
-     * The amount of one instalment for the given price.
-     */
-    public static function instalment(float $amount): float
-    {
-        return round($amount / (int) config('services.koko.installments', 3), 2);
-    }
-
-    /**
      * The endpoint the shopper's browser posts the order form to.
      */
     public function checkoutUrl(): string

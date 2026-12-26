@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Order;
+use App\Support\MintpayGateway;
 use Illuminate\Http\Request;
 
 class OrderController extends AdminController
@@ -14,7 +15,9 @@ class OrderController extends AdminController
             $q->where(fn ($w) => $w->where('number', 'like', "%$s%")->orWhere('email', 'like', "%$s%")
                 ->orWhere('phone', 'like', "%$s%")->orWhere('first_name', 'like', "%$s%"));
         }
-        if ($st = $request->input('status')) $q->where('status', $st);
+        if ($st = $request->input('status')) {
+            $q->where('status', $st);
+        }
 
         return view('admin.orders.index', [
             'orders' => $q->paginate(25)->withQueryString(),
@@ -22,8 +25,12 @@ class OrderController extends AdminController
         ]);
     }
 
-    public function show(Order $order)
+    public function show(Order $order, MintpayGateway $mintpay)
     {
+        // Catches shoppers who paid but closed the page before returning to the shop.
+        if ($order->payment_method === 'mintpay') {
+            $mintpay->refresh($order);
+        }
         $order->load('items.product');
 
         return view('admin.orders.show', compact('order'));

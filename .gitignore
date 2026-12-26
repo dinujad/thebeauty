@@ -26,3 +26,4 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /config/koko_keys.php
+/config/mintpay_keys.php

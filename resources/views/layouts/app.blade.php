@@ -153,6 +153,7 @@
       <span title="Mastercard"><img src="{{ asset('assets/img/payments/mastercard.svg') }}" alt="Mastercard" width="34" height="26" loading="lazy"></span>
       <span title="American Express"><img src="{{ asset('assets/img/payments/amex.svg') }}" alt="American Express" width="28" height="28" loading="lazy"></span>
       <span title="Koko: Buy Now Pay Later" class="pay-koko"><img src="{{ asset('assets/img/payments/koko.png') }}" alt="Koko accepted" width="62" height="20" loading="lazy"></span>
+      <span title="Mintpay: Buy Now Pay Later"><img src="{{ asset('assets/img/payments/mintpay.png') }}" alt="Mintpay accepted" width="81" height="20" loading="lazy"></span>
       <span title="Cash on Delivery"><img src="{{ asset('assets/img/payments/cod.svg') }}" alt="Cash on Delivery" width="87" height="28" loading="lazy"></span>
     </div>
   </div>

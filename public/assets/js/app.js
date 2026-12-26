@@ -248,8 +248,8 @@
         if (v) {
           if (priceBox) priceBox.innerHTML = `<span class="now">${v.price}</span>${v.regular ? `<del>${v.regular}</del><span class="save">Save ${v.discount}%</span>` : ''}`;
           priceBox?.classList.toggle('on-sale', !!v.regular);
-          const koko = $('[data-koko]', scope);
-          if (koko) koko.textContent = v.koko;
+          const instalment = $('[data-instalment]', scope);
+          if (instalment) instalment.textContent = v.instalment;
           if (stockBox) { stockBox.className = 'stock' + (v.in_stock ? '' : ' out'); stockBox.textContent = v.in_stock ? 'In stock' : 'Out of stock'; }
           if (skuBox && v.sku) skuBox.textContent = v.sku;
           if (v.image) { const main = $('.main-img img, .qv-img img', scope); if (main) main.src = v.image; }

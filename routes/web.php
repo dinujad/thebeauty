@@ -8,6 +8,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KokoPaymentController;
+use App\Http\Controllers\MintpayPaymentController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SeoController;
@@ -52,6 +53,11 @@ Route::get('/payment/koko/complete/{reference}', [KokoPaymentController::class, 
 Route::match(['get', 'post'], '/payment/koko/return/{reference}', [KokoPaymentController::class, 'back'])->withoutMiddleware('web')->name('koko.return');
 Route::match(['get', 'post'], '/payment/koko/cancel/{reference}', [KokoPaymentController::class, 'back'])->withoutMiddleware('web')->name('koko.cancel');
 Route::post('/payment/koko/notify/{reference}', [KokoPaymentController::class, 'notify'])->withoutMiddleware('web')->name('koko.notify');
+
+/* Mintpay: Buy Now Pay Later. */
+Route::get('/order/{number}/pay/mintpay', [MintpayPaymentController::class, 'pay'])->name('mintpay.pay')->middleware('throttle:10,1');
+Route::get('/payment/mintpay/complete/{reference}', [MintpayPaymentController::class, 'complete'])->name('mintpay.complete');
+Route::match(['get', 'post'], '/payment/mintpay/return/{reference}', [MintpayPaymentController::class, 'back'])->withoutMiddleware('web')->name('mintpay.return');
 
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
 Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');

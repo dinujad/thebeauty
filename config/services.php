@@ -1,7 +1,8 @@
 <?php
 
-// Optional git-ignored key file, used when the KOKO_* values are not in .env.
+// Optional git-ignored key files, used when the KOKO_* / MINTPAY_* values are not in .env.
 $kokoKeys = is_file(__DIR__.'/koko_keys.php') ? require __DIR__.'/koko_keys.php' : [];
+$mintpayKeys = is_file(__DIR__.'/mintpay_keys.php') ? require __DIR__.'/mintpay_keys.php' : [];
 
 return [
 
@@ -40,7 +41,12 @@ return [
         // Koko links the keys to a plugin name; these keys were issued for "woocommerce".
         'plugin_name' => env('KOKO_PLUGIN_NAME', 'woocommerce'),
         'plugin_version' => env('KOKO_PLUGIN_VERSION', '1.0.1'),
-        'installments' => 3,
+    ],
+
+    'mintpay' => [
+        'base_url' => env('MINTPAY_BASE_URL', 'https://app.mintpay.lk'),
+        'merchant_id' => env('MINTPAY_MERCHANT_ID') ?: ($mintpayKeys['merchant_id'] ?? null),
+        'api_token' => env('MINTPAY_API_TOKEN') ?: ($mintpayKeys['api_token'] ?? null),
     ],
 
     'slack' => [

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Order;
+use App\Support\Instalments;
 use App\Support\KokoGateway;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -62,7 +63,7 @@ class KokoPaymentTest extends TestCase
 
     public function test_signed_notification_marks_the_order_paid(): void
     {
-        $order = $this->kokoOrder(['payment_reference' => 'TB1-ABCD']);
+        $order = $this->kokoOrder(['number' => 'TB1', 'payment_reference' => 'TB1-ABCD']);
 
         $this->post(route('koko.notify', 'TB1-ABCD'), [
             'orderId' => 'TB1-ABCD', 'trnId' => 'trn999', 'status' => 'SUCCESS',
@@ -75,10 +76,22 @@ class KokoPaymentTest extends TestCase
         $this->assertSame('trn999', $order->transaction_id);
     }
 
+    public function test_payment_of_an_earlier_attempt_is_still_recorded(): void
+    {
+        $order = $this->kokoOrder(['number' => 'TB1', 'payment_reference' => 'TB1-NEWR']);
+
+        $this->post(route('koko.notify', 'TB1-ABCD'), [
+            'orderId' => 'TB1-ABCD', 'trnId' => 'trn999', 'status' => 'SUCCESS',
+            'signature' => $this->kokoSign('TB1-ABCDtrn999SUCCESS'),
+        ])->assertOk();
+
+        $this->assertSame('paid', $order->fresh()->payment_status);
+    }
+
     public function test_forged_notification_is_checked_with_koko_and_ignored(): void
     {
         Http::fake(['koko.test/*' => Http::response($this->viewResponse('TB1-ABCD', 'trn999', 'PENDING'))]);
-        $order = $this->kokoOrder(['payment_reference' => 'TB1-ABCD']);
+        $order = $this->kokoOrder(['number' => 'TB1', 'payment_reference' => 'TB1-ABCD']);
 
         $this->post(route('koko.notify', 'TB1-ABCD'), [
             'orderId' => 'TB1-ABCD', 'trnId' => 'trn999', 'status' => 'SUCCESS', 'signature' => base64_encode('forged'),
@@ -90,7 +103,7 @@ class KokoPaymentTest extends TestCase
     public function test_return_confirms_payment_with_order_view(): void
     {
         Http::fake(['koko.test/api/merchants/orderView' => Http::response($this->viewResponse('TB1-ABCD', 'trn777', 'SUCCESS'))]);
-        $order = $this->kokoOrder(['payment_reference' => 'TB1-ABCD']);
+        $order = $this->kokoOrder(['number' => 'TB1', 'payment_reference' => 'TB1-ABCD']);
 
         $this->post(route('koko.return', 'TB1-ABCD'))->assertRedirect(route('koko.complete', 'TB1-ABCD'));
         $this->get(route('koko.complete', 'TB1-ABCD'))->assertRedirect(route('checkout.thanks', $order->number));
@@ -102,7 +115,7 @@ class KokoPaymentTest extends TestCase
     public function test_unpaid_return_leaves_the_order_pending(): void
     {
         Http::fake(['koko.test/api/merchants/orderView' => Http::response($this->viewResponse('TB1-ABCD', 'trn777', 'CANCELED'))]);
-        $order = $this->kokoOrder(['payment_reference' => 'TB1-ABCD']);
+        $order = $this->kokoOrder(['number' => 'TB1', 'payment_reference' => 'TB1-ABCD']);
 
         $this->get(route('koko.complete', 'TB1-ABCD'))->assertSessionHas('error');
 
@@ -122,7 +135,7 @@ class KokoPaymentTest extends TestCase
 
     public function test_instalment_is_a_third_of_the_price(): void
     {
-        $this->assertSame(1965.0, KokoGateway::instalment(5895));
+        $this->assertSame(1965.0, Instalments::amount(5895));
     }
 
     /**

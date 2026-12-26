@@ -1,7 +1,7 @@
 @php
   $variable = $product->type === 'variable';
   $vjson = $variationsJson ?? $product->activeVariations()->values()->map(fn ($v) => [
-      'id' => $v->id, 'options' => $v->options, 'price' => money($v->price), 'koko' => money(\App\Support\KokoGateway::instalment((float) $v->price)),
+      'id' => $v->id, 'options' => $v->options, 'price' => money($v->price), 'instalment' => money(\App\Support\Instalments::amount((float) $v->price)),
       'regular' => $v->price < $v->regular_price ? money($v->regular_price) : null, 'in_stock' => $v->inStock(), 'sku' => $v->sku,
       'image' => $v->image ? media($v->image) : null,
       'discount' => $v->price < $v->regular_price ? round(($v->regular_price - $v->price) / $v->regular_price * 100) : null,
@@ -16,10 +16,10 @@
   <span class="now">{{ $variable && $product->max_price > $product->price ? money($product->price).' – '.money($product->max_price) : money($product->price) }}</span>
   @if($product->compare_price && ! $variable)<del>{{ money($product->compare_price) }}</del><span class="save">Save {{ $product->discount_percent }}%</span>@endif
 </div>
-@if(\App\Support\KokoGateway::isAvailable() && $product->price > 0)
+@if($product->price > 0 && ($providers = \App\Support\Instalments::providers()))
   <div class="koko-box">
-    <img src="{{ asset('assets/img/payments/koko.png') }}" alt="Koko" width="76" height="24">
-    <span>Pay in 3 interest-free instalments of <b data-koko>{{ money(\App\Support\KokoGateway::instalment($product->price)) }}</b></span>
+    <span>Pay in 3 interest-free instalments of <b data-instalment>{{ money(\App\Support\Instalments::amount($product->price)) }}</b> with</span>
+    <span class="logos">@foreach($providers as $provider)<img src="{{ asset('assets/img/payments/'.$provider['logo']) }}" alt="{{ $provider['name'] }}" width="{{ $provider['width'] }}" height="{{ $provider['height'] }}">@endforeach</span>
   </div>
 @endif
 

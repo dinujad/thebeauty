@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariation;
 use App\Support\KokoGateway;
+use App\Support\MintpayGateway;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -32,6 +33,7 @@ class CheckoutController extends Controller
         return collect(Order::PAYMENT_METHODS)
             ->filter(fn ($l, $k) => setting('payment_'.$k.'_enabled', $k === 'card' ? '0' : '1') === '1')
             ->filter(fn ($l, $k) => $k !== 'koko' || KokoGateway::isConfigured())
+            ->filter(fn ($l, $k) => $k !== 'mintpay' || MintpayGateway::isConfigured())
             ->all();
     }
 
@@ -110,8 +112,8 @@ class CheckoutController extends Controller
         $cart->clear();
         session(['last_order' => $order->number]);
 
-        if ($order->payment_method === 'koko') {
-            return redirect()->route('koko.pay', $order->number);
+        if (in_array($order->payment_method, ['koko', 'mintpay'], true)) {
+            return redirect()->route($order->payment_method.'.pay', $order->number);
         }
 
         return redirect()->route('checkout.thanks', $order->number);

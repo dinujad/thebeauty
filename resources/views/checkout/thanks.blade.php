@@ -21,6 +21,14 @@
           <a href="{{ route('koko.pay', $order->number) }}" class="btn btn-primary btn-sm">Pay with <img src="{{ asset('assets/img/payments/koko.png') }}" alt="Koko" width="54" height="17"></a></div>
       @endif
     @endif
+    @if($order->payment_method === 'mintpay')
+      @if($order->payment_status === 'paid')
+        <div class="alert alert-success">Paid with Mintpay: 3 interest-free instalments.@if($order->transaction_id) Transaction <b>{{ $order->transaction_id }}</b>@endif</div>
+      @else
+        <div class="alert alert-error koko-retry">Your Mintpay payment is not completed yet. We'll hold your order for a while.
+          <a href="{{ route('mintpay.pay', $order->number) }}" class="btn btn-primary btn-sm">Pay with <img src="{{ asset('assets/img/payments/mintpay.png') }}" alt="Mintpay" width="61" height="15"></a></div>
+      @endif
+    @endif
     @if($order->payment_method === 'bank' && setting('bank_details'))<div class="alert" style="background:var(--gold-soft);white-space:pre-line">{{ setting('bank_details') }}</div>@endif
     @foreach($order->items as $item)
       <div class="mini-line"><span class="im"><img src="{{ $item->image ?: media(null) }}" alt=""><span class="q">{{ $item->quantity }}</span></span><span class="nm">{{ $item->name }}@if($item->options)<br><small class="muted">{{ $item->options }}</small>@endif</span><b>{{ money($item->total) }}</b></div>
