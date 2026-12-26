@@ -41,11 +41,12 @@
       <h3><span class="n">3</span> Payment</h3>
       @foreach($methods as $key => $label)
         <label class="pay-opt">
-          <span class="hd"><input type="radio" name="payment_method" value="{{ $key }}" @checked(old('payment_method', array_key_first($methods)) === $key)> {{ $label }}</span>
+          <span class="hd"><input type="radio" name="payment_method" value="{{ $key }}" @checked(old('payment_method', array_key_first($methods)) === $key)> {{ $label }}@if($key === 'koko')<img class="koko-logo" src="{{ asset('assets/img/payments/koko.png') }}" alt="Koko" width="60" height="19">@endif</span>
           <div class="desc">
             @if($key === 'cod')Pay with cash when your order is delivered.@endif
             @if($key === 'bank'){{ setting('bank_details', 'Make your payment directly into our bank account. Use your order number as the payment reference.') }}@endif
             @if($key === 'card')Pay securely with Visa, Mastercard or AMEX.@endif
+            @if($key === 'koko')Pay in 3 interest-free instalments of <b>{{ money(\App\Support\KokoGateway::instalment($cart->total())) }}</b> with your debit or credit card. You'll be taken to Koko to complete the payment.@endif
           </div>
         </label>
       @endforeach

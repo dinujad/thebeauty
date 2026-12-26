@@ -101,7 +101,8 @@
     <div class="card"><div class="card-h"><h3>Payment methods</h3></div><div class="card-b">
       <label class="switch" style="margin-bottom:10px"><input type="checkbox" name="payment_cod_enabled" value="1" @checked($s('payment_cod_enabled', '1') === '1')><i></i> Cash on delivery</label><br>
       <label class="switch" style="margin-bottom:10px"><input type="checkbox" name="payment_bank_enabled" value="1" @checked($s('payment_bank_enabled', '1') === '1')><i></i> Direct bank transfer</label><br>
-      <label class="switch" style="margin-bottom:14px"><input type="checkbox" name="payment_card_enabled" value="1" @checked($s('payment_card_enabled', '0') === '1')><i></i> Card payment (connect a gateway such as PayHere before enabling)</label>
+      <label class="switch" style="margin-bottom:14px"><input type="checkbox" name="payment_card_enabled" value="1" @checked($s('payment_card_enabled', '0') === '1')><i></i> Card payment (connect a gateway such as PayHere before enabling)</label><br>
+      <label class="switch" style="margin-bottom:14px"><input type="checkbox" name="payment_koko_enabled" value="1" @checked($s('payment_koko_enabled', '1') === '1')><i></i> Koko: Buy Now Pay Later (3 instalments){{ \App\Support\KokoGateway::isConfigured() ? '' : ' (add the KOKO_ keys to .env first)' }}</label>
       <div class="field"><label>Bank account details</label><textarea name="bank_details" rows="4">{{ $s('bank_details') }}</textarea></div>
       <input type="hidden" name="order_note" value="{{ $s('order_note') }}">
     </div></div>

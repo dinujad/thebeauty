@@ -28,6 +28,18 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'koko' => [
+        'base_url' => env('KOKO_BASE_URL', 'https://prodapi.paykoko.com'),
+        'merchant_id' => env('KOKO_MERCHANT_ID'),
+        'api_key' => env('KOKO_API_KEY'),
+        'private_key' => env('KOKO_PRIVATE_KEY'),
+        'public_key' => env('KOKO_PUBLIC_KEY'),
+        // Koko links the keys to a plugin name; these keys were issued for "woocommerce".
+        'plugin_name' => env('KOKO_PLUGIN_NAME', 'woocommerce'),
+        'plugin_version' => env('KOKO_PLUGIN_VERSION', '1.0.1'),
+        'installments' => 3,
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

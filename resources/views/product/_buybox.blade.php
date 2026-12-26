@@ -16,6 +16,7 @@
   <span class="now">{{ $variable && $product->max_price > $product->price ? money($product->price).' – '.money($product->max_price) : money($product->price) }}</span>
   @if($product->compare_price && ! $variable)<del>{{ money($product->compare_price) }}</del><span class="save">Save {{ $product->discount_percent }}%</span>@endif
 </div>
+@include('partials.koko-instalment', ['amount' => $product->price])
 
 <div style="margin-bottom:18px">
   @if(! $inStock)<span class="stock out" data-stock>Out of stock</span>

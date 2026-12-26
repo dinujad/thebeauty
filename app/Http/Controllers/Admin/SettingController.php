@@ -15,11 +15,11 @@ class SettingController extends AdminController
             'blog_meta_title', 'blog_meta_description', 'schema_org_type', 'google_verification', 'bing_verification', 'google_analytics_id',
             'google_tag_manager_id', 'facebook_pixel_id', 'robots_txt', 'discourage_search', 'auto_redirects', 'home_seo_text', 'twitter_handle'],
         'shipping' => ['shipping_flat_rate', 'free_shipping_threshold', 'delivery_note', 'payment_cod_enabled', 'payment_bank_enabled',
-            'payment_card_enabled', 'bank_details', 'order_note'],
+            'payment_card_enabled', 'payment_koko_enabled', 'bank_details', 'order_note'],
         'social' => ['social_facebook', 'social_instagram', 'social_tiktok', 'social_youtube', 'social_pinterest'],
     ];
 
-    private const CHECKBOXES = ['reviews_auto_approve', 'discourage_search', 'auto_redirects', 'payment_cod_enabled', 'payment_bank_enabled', 'payment_card_enabled'];
+    private const CHECKBOXES = ['reviews_auto_approve', 'discourage_search', 'auto_redirects', 'payment_cod_enabled', 'payment_bank_enabled', 'payment_card_enabled', 'payment_koko_enabled'];
 
     public function edit(string $group = 'general')
     {

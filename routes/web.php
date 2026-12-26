@@ -7,6 +7,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KokoPaymentController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SeoController;
@@ -44,6 +45,13 @@ Route::post('/cart/coupon/remove', [CartController::class, 'removeCoupon'])->nam
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store')->middleware('throttle:10,1');
 Route::get('/order/{number}/thank-you', [CheckoutController::class, 'thanks'])->name('checkout.thanks');
+
+/* Koko: Buy Now Pay Later. The return/cancel/notify URLs run without the session so Koko's cross-site POSTs work. */
+Route::get('/order/{number}/pay/koko', [KokoPaymentController::class, 'pay'])->name('koko.pay');
+Route::get('/payment/koko/complete/{reference}', [KokoPaymentController::class, 'complete'])->name('koko.complete');
+Route::match(['get', 'post'], '/payment/koko/return/{reference}', [KokoPaymentController::class, 'back'])->withoutMiddleware('web')->name('koko.return');
+Route::match(['get', 'post'], '/payment/koko/cancel/{reference}', [KokoPaymentController::class, 'back'])->withoutMiddleware('web')->name('koko.cancel');
+Route::post('/payment/koko/notify/{reference}', [KokoPaymentController::class, 'notify'])->withoutMiddleware('web')->name('koko.notify');
 
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
 Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
