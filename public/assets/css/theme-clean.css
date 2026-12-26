@@ -165,8 +165,9 @@ h1 em, h2 em, h3 em, .section-title em, .slide-content h2 em, .feature-body h2 e
 .koko-line b { color: var(--plum); font-weight: 600; }
 .koko-line img { display: inline-block; width: auto; height: 15px; vertical-align: middle; }
 .card .koko-line { margin-top: 2px; }
-.pinfo .koko-line, .buybox .koko-line { font-size: .88rem; margin: -6px 0 16px; }
-.pinfo .koko-line img, .buybox .koko-line img { height: 18px; }
+.koko-box { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: .92rem; line-height: 1.4; }
+.koko-box img { flex: none; width: auto; height: 24px; }
+.koko-box b { color: var(--plum); white-space: nowrap; }
 .pay-opt .koko-logo { display: inline-block; width: auto; height: 18px; margin-left: 8px; vertical-align: middle; }
 .koko-retry { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .koko-retry .btn img { height: 15px; width: auto; margin-left: 4px; background: #fff; border-radius: 4px; padding: 1px 3px; }

@@ -1,5 +1,8 @@
 <?php
 
+// Optional git-ignored key file, used when the KOKO_* values are not in .env.
+$kokoKeys = is_file(__DIR__.'/koko_keys.php') ? require __DIR__.'/koko_keys.php' : [];
+
 return [
 
     /*
@@ -30,10 +33,10 @@ return [
 
     'koko' => [
         'base_url' => env('KOKO_BASE_URL', 'https://prodapi.paykoko.com'),
-        'merchant_id' => env('KOKO_MERCHANT_ID'),
-        'api_key' => env('KOKO_API_KEY'),
-        'private_key' => env('KOKO_PRIVATE_KEY'),
-        'public_key' => env('KOKO_PUBLIC_KEY'),
+        'merchant_id' => env('KOKO_MERCHANT_ID') ?: ($kokoKeys['merchant_id'] ?? null),
+        'api_key' => env('KOKO_API_KEY') ?: ($kokoKeys['api_key'] ?? null),
+        'private_key' => env('KOKO_PRIVATE_KEY') ?: ($kokoKeys['private_key'] ?? null),
+        'public_key' => env('KOKO_PUBLIC_KEY') ?: ($kokoKeys['public_key'] ?? null),
         // Koko links the keys to a plugin name; these keys were issued for "woocommerce".
         'plugin_name' => env('KOKO_PLUGIN_NAME', 'woocommerce'),
         'plugin_version' => env('KOKO_PLUGIN_VERSION', '1.0.1'),
