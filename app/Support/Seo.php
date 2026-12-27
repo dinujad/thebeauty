@@ -127,7 +127,7 @@ class Seo
                 'highPrice' => number_format($p->max_price, 2, '.', ''), 'offerCount' => $p->activeVariations()->count(), 'availability' => $availability]
             : array_filter(['@type' => 'Offer', 'url' => $p->url, 'priceCurrency' => $currency,
                 'price' => number_format($p->price, 2, '.', ''), 'availability' => $availability,
-                'itemCondition' => 'https://schema.org/NewCondition',
+                'itemCondition' => 'https://schema.org/NewCondition', 'shippingDetails' => ['@type'=>'OfferShippingDetails','shippingRate'=>['@type'=>'MonetaryAmount','value'=>400,'currency'=>'LKR'],'shippingDestination'=>['@type'=>'DefinedRegion','addressCountry'=>'LK'],'deliveryTime'=>['@type'=>'ShippingDeliveryTime','handlingTime'=>['@type'=>'QuantitativeValue','minValue'=>0,'maxValue'=>1,'unitCode'=>'DAY'],'transitTime'=>['@type'=>'QuantitativeValue','minValue'=>1,'maxValue'=>4,'unitCode'=>'DAY']]], 'hasMerchantReturnPolicy' => ['@type'=>'MerchantReturnPolicy','applicableCountry'=>'LK','returnPolicyCategory'=>'https://schema.org/MerchantReturnFiniteReturnWindow','merchantReturnDays'=>3,'returnMethod'=>'https://schema.org/ReturnByMail','returnFees'=>'https://schema.org/FreeReturn'],
                 'priceValidUntil' => $p->sale_ends_at?->toDateString() ?? now()->addYear()->toDateString(),
                 'seller' => ['@type' => 'Organization', 'name' => setting('site_name', config('app.name'))]]);
 
