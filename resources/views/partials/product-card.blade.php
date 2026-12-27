@@ -20,7 +20,7 @@
   </div>
   <div class="card-body">
     @if($p->brand)<span class="card-brand">{{ $p->brand->name }}</span>@endif
-    <h3 class="card-title"><a href="{{ $p->url }}">{{ $p->name }}</a></h3>
+    <h2 class="card-title"><a href="{{ $p->url }}">{{ $p->name }}</a></h2>
     @if($p->rating_count)@include('partials.stars', ['rating' => $p->rating_avg, 'count' => $p->rating_count])@endif
     @if($swatches->count())<div class="swatches">@foreach($swatches as $c)<i style="background:{{ $c }}"></i>@endforeach</div>@endif
     <div class="price {{ $p->compare_price ? 'on-sale' : '' }}">
