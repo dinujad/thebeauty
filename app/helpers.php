@@ -20,7 +20,7 @@ if (! function_exists('media')) {
             return $path;
         }
 
-        return asset('uploads/'.ltrim($path, '/'));
+        $webp=preg_replace('/\.(jpe?g|png)$/i','.webp','uploads/'.ltrim($path,'/')); return file_exists(public_path($webp))?asset($webp):asset('uploads/'.ltrim($path,'/'));
     }
 }
 
