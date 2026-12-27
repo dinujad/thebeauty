@@ -6,6 +6,8 @@ use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariation;
+use App\Support\KokoGateway;
+use App\Support\MintpayGateway;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,7 +20,9 @@ class CheckoutController extends Controller
 
     public function index()
     {
-        if (cart()->count() === 0) return redirect()->route('cart');
+        if (cart()->count() === 0) {
+            return redirect()->route('cart');
+        }
         seo()->title('Checkout')->noindex();
 
         return view('checkout.index', ['cart' => cart(), 'user' => auth()->user(), 'districts' => self::DISTRICTS, 'methods' => $this->methods()]);
@@ -26,13 +30,19 @@ class CheckoutController extends Controller
 
     private function methods(): array
     {
-        return collect(Order::PAYMENT_METHODS)->filter(fn ($l, $k) => setting('payment_'.$k.'_enabled', $k === 'card' ? '0' : '1') === '1')->all();
+        return collect(Order::PAYMENT_METHODS)
+            ->filter(fn ($l, $k) => setting('payment_'.$k.'_enabled', $k === 'card' ? '0' : '1') === '1')
+            ->filter(fn ($l, $k) => $k !== 'koko' || KokoGateway::isConfigured())
+            ->filter(fn ($l, $k) => $k !== 'mintpay' || MintpayGateway::isConfigured())
+            ->all();
     }
 
     public function store(Request $request)
     {
         $cart = cart();
-        if ($cart->count() === 0) return redirect()->route('cart');
+        if ($cart->count() === 0) {
+            return redirect()->route('cart');
+        }
 
         $data = $request->validate([
             'first_name' => 'required|string|max:80', 'last_name' => 'nullable|string|max:80',
@@ -76,16 +86,22 @@ class CheckoutController extends Controller
                 if ($line->variation) {
                     if ($line->variation->stock_quantity !== null) {
                         $line->variation->decrement('stock_quantity', $line->qty);
-                        if ($line->variation->fresh()->stock_quantity <= 0 && $line->variation->stock_status !== 'onbackorder') $line->variation->update(['stock_status' => 'outofstock']);
+                        if ($line->variation->fresh()->stock_quantity <= 0 && $line->variation->stock_status !== 'onbackorder') {
+                            $line->variation->update(['stock_status' => 'outofstock']);
+                        }
                     }
                 } elseif ($line->product->manage_stock) {
                     $line->product->decrement('stock_quantity', $line->qty);
                     $fresh = $line->product->fresh();
-                    if ($fresh->stock_quantity <= 0 && $fresh->backorders === 'no') $fresh->update(['stock_status' => 'outofstock']);
+                    if ($fresh->stock_quantity <= 0 && $fresh->backorders === 'no') {
+                        $fresh->update(['stock_status' => 'outofstock']);
+                    }
                 }
                 $line->product->increment('total_sales', $line->qty);
             }
-            if ($coupon) Coupon::whereKey($coupon->id)->increment('used_count');
+            if ($coupon) {
+                Coupon::whereKey($coupon->id)->increment('used_count');
+            }
 
             return $order;
         });
@@ -95,6 +111,10 @@ class CheckoutController extends Controller
         }
         $cart->clear();
         session(['last_order' => $order->number]);
+
+        if (in_array($order->payment_method, ['koko', 'mintpay'], true)) {
+            return redirect()->route($order->payment_method.'.pay', $order->number);
+        }
 
         return redirect()->route('checkout.thanks', $order->number);
     }

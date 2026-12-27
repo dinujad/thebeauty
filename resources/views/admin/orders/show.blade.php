@@ -40,7 +40,7 @@
       <a href="mailto:{{ $order->email }}" class="link">{{ $order->email }}</a><br>
       <a href="tel:{{ $order->phone }}" class="link">{{ $order->phone }}</a> · <a href="https://wa.me/{{ preg_replace('/^0/', '94', preg_replace('/\D/', '', $order->phone)) }}" target="_blank" class="link">WhatsApp</a><br>
       {{ $order->address }}<br>{{ $order->city }}{{ $order->district ? ', '.$order->district : '' }} {{ $order->postcode }}<br>
-      <span class="link-muted">Payment: {{ $order->payment_label }}</span>
+      <span class="link-muted">Payment: {{ $order->payment_label }}</span>@if($order->transaction_id)<br><span class="link-muted">Transaction: {{ $order->transaction_id }}</span>@endif
       @if($order->user_id)<br><span class="pill purple">Registered customer</span>@endif
     </div></div>
     <form method="post" action="{{ route('admin.orders.destroy', $order) }}" data-confirm="Delete this order permanently?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Delete order</button></form>
