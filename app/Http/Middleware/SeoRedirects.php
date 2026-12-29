@@ -12,6 +12,9 @@ class SeoRedirects
 {
     public function handle(Request $request, Closure $next)
     {
+        if ($request->isMethod('GET') && preg_match('#^/(vendor|app|resources|storage|product-category)(/|$)#', $request->getPathInfo())) {
+            return response('Gone', 410);
+        }
         if ($request->isMethod('GET')) {
             $host = $request->getHost();
             $pathInfo = $request->getPathInfo();
