@@ -70,7 +70,7 @@ class Seo
             $this->prev = $paginator->previousPageUrl();
             $this->next = $paginator->nextPageUrl();
             if ($paginator->currentPage() > 1) {
-                $this->canonical ??= $paginator->url($paginator->currentPage());
+                $this->canonical = $paginator->url($paginator->currentPage());
             }
         }
 
